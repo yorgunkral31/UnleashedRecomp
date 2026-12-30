@@ -22,8 +22,10 @@ jobs:
           APP="$PWD/Unleashed Recompiled.app"
           python3 check.py "$APP/Contents/MacOS/Unleashed Recompiled" libs
           swiftc load.swift -o load && ./load libs
-          open -n "$APP" || true
+          "$APP/Contents/MacOS/Unleashed Recompiled" > app.log 2>&1 &
           sleep 25
           pgrep -f "Contents/MacOS/Unleashed Recompiled" && echo "APP ALIVE" || echo "APP DEAD"
-          sleep 5
-          for f in ~/Library/Logs/DiagnosticReports/Unleashed*.ips; do [ -f "$f" ] && head -c 6000 "$f"; done || true
+          pkill -f "Contents/MacOS/Unleashed Recompiled" || true
+          sleep 8
+          echo "--- app output ---"; tail -c 3000 app.log || true
+          echo "--- crash report ---"; python3 crash.py || true
