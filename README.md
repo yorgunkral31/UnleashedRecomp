@@ -12,7 +12,7 @@
 > |---|---|---|
 > | 🪟 Windows | [Official release](https://github.com/hedge-dev/UnleashedRecomp/releases/latest) | [hedge-dev](https://github.com/hedge-dev/UnleashedRecomp) |
 > | 🐧 Linux | [Official release (Flatpak)](https://github.com/hedge-dev/UnleashedRecomp/releases/latest) | [hedge-dev](https://github.com/hedge-dev/UnleashedRecomp) |
-> | 🍎 macOS (Apple Silicon) | [**This fork's release**](https://github.com/yorgunkral31/UnleashedRecomp/releases/tag/metal-20261110) (macOS 13+) | Metal backend by [@squidbus](https://github.com/squidbus) ([#1648](https://github.com/hedge-dev/UnleashedRecomp/pull/1648)), built and published here |
+> | 🍎 macOS (Apple Silicon) | [**This fork's release**](https://github.com/yorgunkral31/UnleashedRecomp/releases/tag/metal-20261230) (macOS 13+) | Metal backend by [@squidbus](https://github.com/squidbus) ([#1648](https://github.com/hedge-dev/UnleashedRecomp/pull/1648)), built and published here |
 > | 📱 iOS (A17 Pro+) | [**This fork's release**](https://github.com/yorgunkral31/UnleashedRecomp/releases/tag/ios-20261102) (experimental IPA: touch controls, on-device install, up to 120 FPS, iOS 27 ready) | iOS port by [@Markos-Th09](https://github.com/Markos-Th09) ([#1767](https://github.com/hedge-dev/UnleashedRecomp/pull/1767)) plus my fixes on the [`ios` branch](https://github.com/yorgunkral31/UnleashedRecomp/tree/ios) |
 > | 🤖 Android | [SansNope/UnleashedRecomp-Android](https://github.com/SansNope/UnleashedRecomp-Android/releases/latest) (unofficial APK) | [@SansNope](https://github.com/SansNope) and contributors |
 >
