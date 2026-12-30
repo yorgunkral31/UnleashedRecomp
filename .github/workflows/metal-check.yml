@@ -7,8 +7,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-15, macos-26]
-        tag: [metal-20260920, metal-20261110, metal-20261230]
+        include:
+          - {os: macos-15, tag: metal-20261230}
+          - {os: macos-15, tag: metal-20261110}
+          - {os: macos-26, tag: metal-20261230}
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
