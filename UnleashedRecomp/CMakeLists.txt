@@ -313,12 +313,13 @@ elseif (APPLE)
     )
     set_source_files_properties(res/macos/game_icon.icns PROPERTIES
         MACOSX_PACKAGE_LOCATION Resources)
+    set(UNLEASHED_RECOMP_MACOS_BUILD_NUMBER "${MACOS_BUNDLE_VERSION}" CACHE STRING "CFBundleVersion, to tell builds of the same version apart")
     set_target_properties(UnleashedRecomp PROPERTIES
         OUTPUT_NAME "Unleashed Recompiled"
         MACOSX_BUNDLE_INFO_PLIST ${CMAKE_CURRENT_SOURCE_DIR}/res/macos/MacOSXBundleInfo.plist.in
         MACOSX_BUNDLE_GUI_IDENTIFIER hedge-dev.UnleashedRecomp
         MACOSX_BUNDLE_BUNDLE_NAME "Unleashed Recompiled"
-        MACOSX_BUNDLE_BUNDLE_VERSION ${MACOS_BUNDLE_VERSION}
+        MACOSX_BUNDLE_BUNDLE_VERSION ${UNLEASHED_RECOMP_MACOS_BUILD_NUMBER}
         MACOSX_BUNDLE_SHORT_VERSION_STRING ${MACOS_BUNDLE_VERSION}
         MACOSX_BUNDLE_ICON_FILE "game_icon.icns"
     )
@@ -437,7 +438,7 @@ function(compile_shader FILE_PATH TARGET_NAME)
     if (UNLEASHED_RECOMP_METAL)
         add_custom_command(
                 OUTPUT ${MSL_FILE_PATH}.ir
-                COMMAND ${XCRUN_TOOL} -sdk macosx metal -o ${MSL_FILE_PATH}.ir -c ${MSL_FILE_PATH} -D__air__ -frecord-sources -gline-tables-only
+                COMMAND ${XCRUN_TOOL} -sdk macosx metal -mmacosx-version-min=${CMAKE_OSX_DEPLOYMENT_TARGET} -o ${MSL_FILE_PATH}.ir -c ${MSL_FILE_PATH} -D__air__ -frecord-sources -gline-tables-only
                 DEPENDS ${MSL_FILE_PATH}
         )
         add_custom_command(
