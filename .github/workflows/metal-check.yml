@@ -1,0 +1,29 @@
+name: macos-metal-check
+on: push
+permissions:
+  contents: read
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, macos-26]
+        tag: [metal-20260920, metal-20261110]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check every Metal library and launch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          which zstd || brew install zstd
+          gh release download ${{ matrix.tag }} -R ${{ github.repository }} -D dl
+          tar -xzf dl/*.tar.gz
+          APP="$PWD/Unleashed Recompiled.app"
+          python3 check.py "$APP/Contents/MacOS/Unleashed Recompiled" libs
+          swiftc load.swift -o load && ./load libs
+          open -n "$APP" || true
+          sleep 25
+          pgrep -f "Contents/MacOS/Unleashed Recompiled" && echo "APP ALIVE" || echo "APP DEAD"
+          sleep 5
+          for f in ~/Library/Logs/DiagnosticReports/Unleashed*.ips; do [ -f "$f" ] && head -c 6000 "$f"; done || true
